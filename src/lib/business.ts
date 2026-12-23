@@ -1,4 +1,5 @@
 export const businessPhone = "7984309472";
+export const businessCallPhone = "8799313130";
 export const businessAddress = "Shop No. 10, Darsan Shaping, Silvassa Road, Dungra, Vapi, Gujarat - 396195.";
 export const services = ["Manufacturing", "Sales", "Repair", "Spare Parts", "AMC"] as const;
 export type Service = (typeof services)[number];

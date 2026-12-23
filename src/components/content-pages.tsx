@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { SiteLink } from "@/components/site-shell";
-import { businessAddress, businessPhone, directionsLink, mapsQuery, whatsappLink } from "@/lib/business";
+import { businessAddress, businessCallPhone, businessPhone, directionsLink, mapsQuery, whatsappLink } from "@/lib/business";
 import { products, servicePages, type ContentPage, type PagePath } from "@/lib/catalogue";
 
 export function Breadcrumbs({ title, parent }: { title: string; parent?: "Products" | "Services" }) {
@@ -169,6 +169,7 @@ export function ContactPage() {
       <div><Heading label="Get in touch" title="Send your requirements" /><p className="lead">Share your equipment or service needs with our team.</p>
         <div className="contact-details">
           <a href={`tel:+91${businessPhone}`}><Phone size={20} /> +91 {businessPhone}</a>
+          <a href={`tel:+91${businessCallPhone}`}><Phone size={20} /> +91 {businessCallPhone}</a>
           <a href={whatsappLink()} target="_blank" rel="noreferrer"><MessageCircle size={20} /> Chat on WhatsApp</a>
           <a href={directionsLink} target="_blank" rel="noreferrer"><MapPin size={20} /> {businessAddress}</a>
         </div>

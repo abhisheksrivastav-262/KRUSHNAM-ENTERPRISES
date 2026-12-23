@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, ArrowUp, ChevronDown, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
-import { businessAddress, businessPhone, whatsappLink } from "@/lib/business";
+import { businessAddress, businessCallPhone, businessPhone, whatsappLink } from "@/lib/business";
 import { products, servicePages, type PagePath } from "@/lib/catalogue";
 
 export function SiteLink({ to, children, className, onClick }: {
@@ -38,7 +38,7 @@ function Header() {
   const close = () => setMobileOpen(false);
   return <header className="corporate-header" key={pathname}>
     <div className="info-bar"><div className="container info-inner">
-      <a href={`tel:+91${businessPhone}`}><Phone size={14} /> +91 {businessPhone}</a>
+      <a href={`tel:+91${businessPhone}`}><Phone size={14} /> +91 {businessPhone}</a><a href={`tel:+91${businessCallPhone}`}><Phone size={14} /> +91 {businessCallPhone}</a>
       <span><MapPin size={14} /> Dungra, Vapi, Gujarat</span>
       <SiteLink to="/contact">Business enquiries <ArrowRight size={14} /></SiteLink>
     </div></div>
@@ -74,7 +74,7 @@ function Footer() {
       <div><Brand /><p>Air compressor manufacturing, sales and service in Vapi, Gujarat.</p></div>
       <div><h2>Products</h2><SiteLink to="/gallery">Product gallery</SiteLink>{products.map((p) => <SiteLink key={p.path} to={p.path}>{p.title}</SiteLink>)}</div>
       <div><h2>Services</h2>{servicePages.map((p) => <SiteLink key={p.path} to={p.path}>{p.title}</SiteLink>)}</div>
-      <div><h2>Contact</h2><p>{businessAddress}</p><a href={`tel:+91${businessPhone}`}>+91 {businessPhone}</a><SiteLink to="/contact">Contact us</SiteLink></div>
+      <div><h2>Contact</h2><p>{businessAddress}</p><a href={`tel:+91${businessPhone}`}>+91 {businessPhone}</a><a href={`tel:+91${businessCallPhone}`}>+91 {businessCallPhone}</a><SiteLink to="/contact">Contact us</SiteLink></div>
     </div>
     <div className="container footer-end"><span>© KRUSHNAM ENTERPRISES</span>
       <details className="photo-credits"><summary>Photo credits</summary>
@@ -97,7 +97,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return <><Header />{children}<Footer />
     <div className="floating-actions">
       <a className="float-whatsapp" href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={22} /></a>
-      <a className="float-call" href={`tel:+91${businessPhone}`} aria-label="Call now"><Phone size={21} /></a>
+      <a className="float-call" href={`tel:+91${businessCallPhone}`} aria-label={`Call +91 ${businessCallPhone}`}><Phone size={21} /></a>
     </div>
   </>;
 }

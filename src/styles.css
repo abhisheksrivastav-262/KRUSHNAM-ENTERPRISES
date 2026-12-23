@@ -508,3 +508,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .gallery-caption { padding: 14px; }
   .gallery-caption h3 { font-size: 18px; }
 }
+@media (max-width: 720px) {
+  .info-inner { flex-wrap: wrap; justify-content: space-between; padding-block: 5px; }
+  .info-inner > :last-child { margin-left: 0; }
+}
