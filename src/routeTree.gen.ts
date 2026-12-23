@@ -12,15 +12,19 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsAirDryersRouteImport } from './routes/products.air-dryers'
+import { Route as ProductsAirReceiverTanksRouteImport } from './routes/products.air-receiver-tanks'
 import { Route as ProductsIndustrialAirCompressorsRouteImport } from './routes/products.industrial-air-compressors'
 import { Route as ProductsReciprocatingAirCompressorsRouteImport } from './routes/products.reciprocating-air-compressors'
 import { Route as ProductsScrewAirCompressorsRouteImport } from './routes/products.screw-air-compressors'
 import { Route as ProductsSparePartsRouteImport } from './routes/products.spare-parts'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesAirDryerServiceRouteImport } from './routes/services.air-dryer-service'
 import { Route as ServicesAmcRouteImport } from './routes/services.amc'
 import { Route as ServicesManufacturingRouteImport } from './routes/services.manufacturing'
 import { Route as ServicesRepairMaintenanceRouteImport } from './routes/services.repair-maintenance'
@@ -39,6 +43,11 @@ const AboutRoute = AboutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsRoute = ProductsRouteImport.update({
@@ -61,6 +70,17 @@ const ProductsIndexRoute = ProductsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ProductsRoute,
 } as any)
+const ProductsAirDryersRoute = ProductsAirDryersRouteImport.update({
+  id: '/air-dryers',
+  path: '/air-dryers',
+  getParentRoute: () => ProductsRoute,
+} as any)
+const ProductsAirReceiverTanksRoute =
+  ProductsAirReceiverTanksRouteImport.update({
+    id: '/air-receiver-tanks',
+    path: '/air-receiver-tanks',
+    getParentRoute: () => ProductsRoute,
+  } as any)
 const ProductsIndustrialAirCompressorsRoute =
   ProductsIndustrialAirCompressorsRouteImport.update({
     id: '/industrial-air-compressors',
@@ -89,6 +109,11 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ServicesRoute,
 } as any)
+const ServicesAirDryerServiceRoute = ServicesAirDryerServiceRouteImport.update({
+  id: '/air-dryer-service',
+  path: '/air-dryer-service',
+  getParentRoute: () => ServicesRoute,
+} as any)
 const ServicesAmcRoute = ServicesAmcRouteImport.update({
   id: '/amc',
   path: '/amc',
@@ -115,13 +140,17 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/products': typeof ProductsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/products/air-dryers': typeof ProductsAirDryersRoute
+  '/products/air-receiver-tanks': typeof ProductsAirReceiverTanksRoute
   '/products/industrial-air-compressors': typeof ProductsIndustrialAirCompressorsRoute
   '/products/reciprocating-air-compressors': typeof ProductsReciprocatingAirCompressorsRoute
   '/products/screw-air-compressors': typeof ProductsScrewAirCompressorsRoute
   '/products/spare-parts': typeof ProductsSparePartsRoute
+  '/services/air-dryer-service': typeof ServicesAirDryerServiceRoute
   '/services/amc': typeof ServicesAmcRoute
   '/services/manufacturing': typeof ServicesManufacturingRoute
   '/services/repair-maintenance': typeof ServicesRepairMaintenanceRoute
@@ -133,11 +162,15 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/products/air-dryers': typeof ProductsAirDryersRoute
+  '/products/air-receiver-tanks': typeof ProductsAirReceiverTanksRoute
   '/products/industrial-air-compressors': typeof ProductsIndustrialAirCompressorsRoute
   '/products/reciprocating-air-compressors': typeof ProductsReciprocatingAirCompressorsRoute
   '/products/screw-air-compressors': typeof ProductsScrewAirCompressorsRoute
   '/products/spare-parts': typeof ProductsSparePartsRoute
+  '/services/air-dryer-service': typeof ServicesAirDryerServiceRoute
   '/services/amc': typeof ServicesAmcRoute
   '/services/manufacturing': typeof ServicesManufacturingRoute
   '/services/repair-maintenance': typeof ServicesRepairMaintenanceRoute
@@ -150,13 +183,17 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/gallery': typeof GalleryRoute
   '/products': typeof ProductsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/products/air-dryers': typeof ProductsAirDryersRoute
+  '/products/air-receiver-tanks': typeof ProductsAirReceiverTanksRoute
   '/products/industrial-air-compressors': typeof ProductsIndustrialAirCompressorsRoute
   '/products/reciprocating-air-compressors': typeof ProductsReciprocatingAirCompressorsRoute
   '/products/screw-air-compressors': typeof ProductsScrewAirCompressorsRoute
   '/products/spare-parts': typeof ProductsSparePartsRoute
+  '/services/air-dryer-service': typeof ServicesAirDryerServiceRoute
   '/services/amc': typeof ServicesAmcRoute
   '/services/manufacturing': typeof ServicesManufacturingRoute
   '/services/repair-maintenance': typeof ServicesRepairMaintenanceRoute
@@ -170,13 +207,17 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/gallery'
     | '/products'
     | '/services'
     | '/sitemap.xml'
+    | '/products/air-dryers'
+    | '/products/air-receiver-tanks'
     | '/products/industrial-air-compressors'
     | '/products/reciprocating-air-compressors'
     | '/products/screw-air-compressors'
     | '/products/spare-parts'
+    | '/services/air-dryer-service'
     | '/services/amc'
     | '/services/manufacturing'
     | '/services/repair-maintenance'
@@ -188,11 +229,15 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/gallery'
     | '/sitemap.xml'
+    | '/products/air-dryers'
+    | '/products/air-receiver-tanks'
     | '/products/industrial-air-compressors'
     | '/products/reciprocating-air-compressors'
     | '/products/screw-air-compressors'
     | '/products/spare-parts'
+    | '/services/air-dryer-service'
     | '/services/amc'
     | '/services/manufacturing'
     | '/services/repair-maintenance'
@@ -204,13 +249,17 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/gallery'
     | '/products'
     | '/services'
     | '/sitemap.xml'
+    | '/products/air-dryers'
+    | '/products/air-receiver-tanks'
     | '/products/industrial-air-compressors'
     | '/products/reciprocating-air-compressors'
     | '/products/screw-air-compressors'
     | '/products/spare-parts'
+    | '/services/air-dryer-service'
     | '/services/amc'
     | '/services/manufacturing'
     | '/services/repair-maintenance'
@@ -223,6 +272,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
+  GalleryRoute: typeof GalleryRoute
   ProductsRoute: typeof ProductsRouteWithChildren
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -251,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products': {
       id: '/products'
       path: '/products'
@@ -277,6 +334,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/products/'
       preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof ProductsRoute
+    }
+    '/products/air-dryers': {
+      id: '/products/air-dryers'
+      path: '/air-dryers'
+      fullPath: '/products/air-dryers'
+      preLoaderRoute: typeof ProductsAirDryersRouteImport
+      parentRoute: typeof ProductsRoute
+    }
+    '/products/air-receiver-tanks': {
+      id: '/products/air-receiver-tanks'
+      path: '/air-receiver-tanks'
+      fullPath: '/products/air-receiver-tanks'
+      preLoaderRoute: typeof ProductsAirReceiverTanksRouteImport
       parentRoute: typeof ProductsRoute
     }
     '/products/industrial-air-compressors': {
@@ -314,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/services/air-dryer-service': {
+      id: '/services/air-dryer-service'
+      path: '/air-dryer-service'
+      fullPath: '/services/air-dryer-service'
+      preLoaderRoute: typeof ServicesAirDryerServiceRouteImport
+      parentRoute: typeof ServicesRoute
+    }
     '/services/amc': {
       id: '/services/amc'
       path: '/amc'
@@ -346,6 +424,8 @@ declare module '@tanstack/react-router' {
 }
 
 interface ProductsRouteChildren {
+  ProductsAirDryersRoute: typeof ProductsAirDryersRoute
+  ProductsAirReceiverTanksRoute: typeof ProductsAirReceiverTanksRoute
   ProductsIndustrialAirCompressorsRoute: typeof ProductsIndustrialAirCompressorsRoute
   ProductsReciprocatingAirCompressorsRoute: typeof ProductsReciprocatingAirCompressorsRoute
   ProductsScrewAirCompressorsRoute: typeof ProductsScrewAirCompressorsRoute
@@ -354,6 +434,8 @@ interface ProductsRouteChildren {
 }
 
 const ProductsRouteChildren: ProductsRouteChildren = {
+  ProductsAirDryersRoute: ProductsAirDryersRoute,
+  ProductsAirReceiverTanksRoute: ProductsAirReceiverTanksRoute,
   ProductsIndustrialAirCompressorsRoute: ProductsIndustrialAirCompressorsRoute,
   ProductsReciprocatingAirCompressorsRoute:
     ProductsReciprocatingAirCompressorsRoute,
@@ -367,6 +449,7 @@ const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
 )
 
 interface ServicesRouteChildren {
+  ServicesAirDryerServiceRoute: typeof ServicesAirDryerServiceRoute
   ServicesAmcRoute: typeof ServicesAmcRoute
   ServicesManufacturingRoute: typeof ServicesManufacturingRoute
   ServicesRepairMaintenanceRoute: typeof ServicesRepairMaintenanceRoute
@@ -375,6 +458,7 @@ interface ServicesRouteChildren {
 }
 
 const ServicesRouteChildren: ServicesRouteChildren = {
+  ServicesAirDryerServiceRoute: ServicesAirDryerServiceRoute,
   ServicesAmcRoute: ServicesAmcRoute,
   ServicesManufacturingRoute: ServicesManufacturingRoute,
   ServicesRepairMaintenanceRoute: ServicesRepairMaintenanceRoute,
@@ -390,6 +474,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
+  GalleryRoute: GalleryRoute,
   ProductsRoute: ProductsRouteWithChildren,
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

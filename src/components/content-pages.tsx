@@ -20,7 +20,7 @@ export function Heading({ label, title, children }: { label: string; title: stri
 export function PageHero({ title, label, intro, image, alt, parent }: {
   title: string; label: string; intro: string; image: string; alt: string; parent?: "Products" | "Services";
 }) {
-  return <section className="inner-hero">
+  return <section className={image.startsWith("/products/") ? "inner-hero inner-hero-product" : "inner-hero"}>
     <img src={image} alt={alt} />
     <div className="inner-hero-shade" />
     <div className="container inner-hero-content">

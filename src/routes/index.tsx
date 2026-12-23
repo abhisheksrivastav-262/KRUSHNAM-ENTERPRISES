@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Factory, Gauge, Package, Wrench } from "lucide-react";
 import { Heading, Industries, LocationPanel, ProductCards, QuoteBanner, ServiceLinks } from "@/components/content-pages";
+import { ProductGallery } from "@/components/product-gallery";
 import { SiteLink } from "@/components/site-shell";
 import { pageHead } from "@/lib/catalogue";
 
@@ -77,6 +78,11 @@ function Home() {
       <div><span className="hero-kicker"><i /> ANNUAL MAINTENANCE CONTRACT</span><h2>Plan your compressor maintenance.</h2>
         <p>Discuss a maintenance schedule suited to your equipment.</p></div>
       <SiteLink to="/services/amc" className="button button-orange">Explore AMC <ArrowRight size={18} /></SiteLink>
+    </div></section>
+    <section className="section section-tint"><div className="container">
+      <Heading label="Product photography" title="Our Equipment Gallery" />
+      <ProductGallery />
+      <SiteLink to="/gallery" className="text-link section-link">Visit full gallery <ArrowRight size={17} /></SiteLink>
     </div></section>
     <QuoteBanner /><LocationPanel />
   </main>;

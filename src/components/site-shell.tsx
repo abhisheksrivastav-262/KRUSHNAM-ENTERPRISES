@@ -48,7 +48,7 @@ function Header() {
         <SiteLink to="/">Home</SiteLink><SiteLink to="/about">About Us</SiteLink>
         <MenuGroup label="Products" items={products} destination="/products" />
         <MenuGroup label="Services" items={servicePages} destination="/services" />
-        <SiteLink to="/services/amc">AMC</SiteLink><SiteLink to="/contact">Contact Us</SiteLink>
+        <SiteLink to="/services/amc">AMC</SiteLink><SiteLink to="/gallery">Gallery</SiteLink><SiteLink to="/contact">Contact Us</SiteLink>
       </nav>
       <SiteLink to="/contact" className="button button-orange quote-button">Get a Quote <ArrowRight size={17} /></SiteLink>
       <button className="menu-toggle mobile-toggle" aria-label="Open navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu /></button>
@@ -62,7 +62,7 @@ function Header() {
         <div className="drawer-sub">{products.map((p) => <SiteLink key={p.path} to={p.path} onClick={close}>{p.title}</SiteLink>)}</div>
         <SiteLink to="/services" onClick={close}>Services</SiteLink>
         <div className="drawer-sub">{servicePages.map((p) => <SiteLink key={p.path} to={p.path} onClick={close}>{p.title}</SiteLink>)}</div>
-        <SiteLink to="/contact" onClick={close}>Contact Us</SiteLink>
+        <SiteLink to="/gallery" onClick={close}>Gallery</SiteLink><SiteLink to="/contact" onClick={close}>Contact Us</SiteLink>
       </nav>
     </div>}
   </header>;
@@ -72,7 +72,7 @@ function Footer() {
   return <footer className="corporate-footer">
     <div className="container footer-columns">
       <div><Brand /><p>Air compressor manufacturing, sales and service in Vapi, Gujarat.</p></div>
-      <div><h2>Products</h2>{products.map((p) => <SiteLink key={p.path} to={p.path}>{p.title}</SiteLink>)}</div>
+      <div><h2>Products</h2><SiteLink to="/gallery">Product gallery</SiteLink>{products.map((p) => <SiteLink key={p.path} to={p.path}>{p.title}</SiteLink>)}</div>
       <div><h2>Services</h2>{servicePages.map((p) => <SiteLink key={p.path} to={p.path}>{p.title}</SiteLink>)}</div>
       <div><h2>Contact</h2><p>{businessAddress}</p><a href={`tel:+91${businessPhone}`}>+91 {businessPhone}</a><SiteLink to="/contact">Contact us</SiteLink></div>
     </div>

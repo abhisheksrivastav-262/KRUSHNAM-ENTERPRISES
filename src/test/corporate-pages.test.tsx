@@ -8,7 +8,7 @@ import { businessPhone, whatsappLink } from "@/lib/business";
 describe("Corporate pages", () => {
   it("matches every requested page", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    const paths = ["/", "/about", "/products", "/contact", ...products.map((p) => p.path), ...servicePages.map((p) => p.path)];
+    const paths = ["/", "/about", "/products", "/contact", "/gallery", ...products.map((p) => p.path), ...servicePages.map((p) => p.path)];
     for (const path of paths) {
       const match = router.matchRoutes(path).at(-1);
       expect(match?.routeId, path).not.toBe(rootRouteId);

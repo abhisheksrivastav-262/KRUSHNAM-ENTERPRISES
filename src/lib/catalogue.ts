@@ -1,8 +1,8 @@
 export type PagePath =
-  | "/about" | "/services" | "/products" | "/products/industrial-air-compressors"
+  | "/gallery" | "/products/air-dryers" | "/products/air-receiver-tanks" | "/about" | "/services" | "/products" | "/products/industrial-air-compressors"
   | "/products/screw-air-compressors" | "/products/reciprocating-air-compressors"
   | "/products/spare-parts" | "/services/manufacturing" | "/services/sales"
-  | "/services/repair-maintenance" | "/services/amc" | "/contact";
+  | "/services/repair-maintenance" | "/services/air-dryer-service" | "/services/amc" | "/contact";
 
 export type ContentPage = {
   path: PagePath;
@@ -19,7 +19,7 @@ export type ContentPage = {
 export const products: ContentPage[] = [
   {
     path: "/products/industrial-air-compressors", title: "Industrial Air Compressors",
-    eyebrow: "Product range", image: "/compressors-display.jpg", alt: "Industrial air compressor enclosures",
+    eyebrow: "Product range", image: "/products/industrial-compressor.jpg", alt: "Industrial compressor enclosure",
     intro: "Explore compressed air equipment for manufacturing facilities and industrial operations.",
     topic: "industrial air compressors",
     sections: [
@@ -43,7 +43,7 @@ export const products: ContentPage[] = [
   },
   {
     path: "/products/reciprocating-air-compressors", title: "Reciprocating Air Compressors",
-    eyebrow: "Product range", image: "/piston-compressor.jpg", alt: "Reciprocating air compressor",
+    eyebrow: "Product range", image: "/products/blue-piston-compressor.jpg", alt: "Reciprocating air compressor",
     intro: "Explore piston compressor options for workshops and intermittent compressed air requirements.",
     topic: "reciprocating air compressors",
     sections: [
@@ -55,7 +55,7 @@ export const products: ContentPage[] = [
   },
   {
     path: "/products/spare-parts", title: "Air Compressor Spare Parts",
-    eyebrow: "Product range", image: "/air-filter.jpg", alt: "Two-stage compressed air filter",
+    eyebrow: "Product range", image: "/products/compressor-filters.jpg", alt: "Oil, air and separator filters",
     intro: "Find support for compressor components and replacement parts used in maintenance and repair.",
     topic: "air compressor spare parts",
     sections: [
@@ -64,6 +64,28 @@ export const products: ContentPage[] = [
       { title: "Maintenance components", text: "Enquire about filters and other replacement components needed for your maintenance work." },
     ],
     applications: ["Scheduled servicing", "Component replacement", "Repair planning"],
+  },
+  {
+    path: "/products/air-dryers", title: "Air Dryers",
+    eyebrow: "Product range", image: "/products/air-dryer.jpg", alt: "Blue industrial air dryer",
+    intro: "Enquire about air dryer sales and servicing for compressed air systems.",
+    topic: "air dryer sales and service",
+    sections: [
+      { title: "Air dryer sales", text: "Discuss dryer selection based on your compressor and operating requirements." },
+      { title: "Service support", text: "Contact our team to discuss dryer inspection, servicing and maintenance needs." },
+    ],
+    applications: ["Industrial compressed air", "Production workshops", "Plant utilities"],
+  },
+  {
+    path: "/products/air-receiver-tanks", title: "Air Receiver Tanks",
+    eyebrow: "Product range", image: "/products/air-receiver-tank.jpg", alt: "Vertical air receiver tank",
+    intro: "Enquire about air receiver tanks from 100 to 3,000 liters.",
+    topic: "air receiver tanks from 100 to 3,000 liters",
+    sections: [
+      { title: "Capacity range", text: "Air receiver tanks are available for enquiry in the 100 to 3,000 liter range." },
+      { title: "Selection assistance", text: "Share your air demand and installation requirements to discuss a suitable receiver tank." },
+    ],
+    applications: ["Compressed air storage", "Industrial workshops", "Plant utilities"],
   },
 ];
 
@@ -115,6 +137,17 @@ export const servicePages: ContentPage[] = [
       { title: "Discuss service coverage", text: "Coverage depends on your equipment and operating needs. Discuss inspection schedules, servicing and parts with our team." },
     ],
     applications: ["Planned inspections", "Service scheduling", "Maintenance consultations"],
+  },
+  {
+    path: "/services/air-dryer-service", title: "Air Dryer Sales & Service", eyebrow: "Our services",
+    image: "/products/air-dryer.jpg", alt: "Blue industrial air dryer",
+    intro: "Discuss air dryer sales, servicing and maintenance for your compressed air system.",
+    topic: "air dryer sales and service",
+    sections: [
+      { title: "Air dryer sales", text: "Share your compressor and air requirements to discuss suitable dryer options." },
+      { title: "Dryer servicing", text: "Contact us with your dryer model and maintenance requirements to discuss service support." },
+    ],
+    applications: ["Industrial air systems", "Manufacturing facilities", "Workshop air supply"],
   },
 ];
 
